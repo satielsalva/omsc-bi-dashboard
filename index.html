@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMSC Enrollment BI Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <div class="header-brand">
+      <div class="header-logo">OM</div>
+      <div>
+        <div class="header-title">OMSC Enrollment Analytics</div>
+        <div class="header-sub">Business Intelligence Dashboard · 6 Campuses</div>
+      </div>
+    </div>
+    <div class="header-badge">AY 2023–2024</div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main class="main-content">
+
+    <!-- Semester filters -->
+    <div class="filters">
+      <span class="filter-label">Semester:</span>
+      <div id="semester-filters" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+    </div>
+
+    <!-- KPI Strip -->
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Enrollment</div>
+        <div class="kpi-value" id="kpi-total">—</div>
+        <div class="kpi-sub">Across all 6 campuses</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Avg. Retention Rate</div>
+        <div class="kpi-value" id="kpi-retention">—</div>
+        <div class="kpi-sub">All campuses combined</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">Avg. Dropout Rate</div>
+        <div class="kpi-value" id="kpi-dropout">—</div>
+        <div class="kpi-sub">Requires attention</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Top Campus</div>
+        <div class="kpi-value" id="kpi-top" style="font-size:22px">—</div>
+        <div class="kpi-sub" id="kpi-top-val">—</div>
+      </div>
+    </div>
+
+    <!-- Row 1: Enrollment Bar + Program Doughnut -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Enrollment per Campus per Semester</div>
+        <div class="chart-wrap">
+          <canvas id="enrollmentChart" height="260"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          Program Breakdown —
+          <span id="program-campus-label" style="color:var(--navy);font-weight:500">Main Campus</span>
+        </div>
+        <div id="program-campus-btns" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;"></div>
+        <div class="chart-wrap">
+          <canvas id="programChart" height="220"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Retention Line Chart -->
+    <div class="grid-full">
+      <div class="card">
+        <div class="card-title">Retention &amp; Dropout Trends — All Campuses</div>
+        <div class="chart-wrap">
+          <canvas id="retentionChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Campus Comparison Table -->
+    <div class="grid-full">
+      <div class="section-header">
+        <span class="section-title">Campus Comparison</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="compare-table" id="compareTable">
+          <thead>
+            <tr>
+              <th>Campus</th>
+              <th>Total Enrolled</th>
+              <th>Share</th>
+              <th>Retention</th>
+              <th>Dropout</th>
+              <th>Top Program</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    OMSC Enrollment BI Dashboard · Occidental Mindoro State College · Data is simulated for academic purposes · &copy; <span id="footer-year"></span>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="data/enrollment.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
